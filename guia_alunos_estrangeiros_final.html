@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia do Aluno Estrangeiro — Usina Edu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:        #0D2B50;
+  --azul-med:    #1A4278;
+  --azul-light:  #2C6CB0;
+  --azul-pale:   #E8F0FA;
+  --laranja:     #F97316;
+  --laranja-d:   #C2560B;
+  --laranja-pale:#FFF3E8;
+  --verde:       #059669;
+  --verde-pale:  #ECFDF5;
+  --amarelo:     #D97706;
+  --amarelo-pale:#FFFBEB;
+  --vermelho:    #DC2626;
+  --vermelho-pale:#FEF2F2;
+  --cinza:       #64748B;
+  --cinza-borda: #E2E8F0;
+  --cinza-bg:    #F7F9FC;
+  --branco:      #FFFFFF;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--cinza-bg); color: var(--azul); min-height: 100vh; }
+
+.header { background: var(--azul); padding: 0; position: relative; overflow: hidden; }
+.header-bg-pattern { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 85% 50%, rgba(249,115,22,.18) 0%, transparent 60%), radial-gradient(ellipse 40% 80% at 10% 80%, rgba(44,108,176,.25) 0%, transparent 60%); pointer-events: none; }
+.header-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 44px 24px 0; }
+.header-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(249,115,22,.18); border: 1px solid rgba(249,115,22,.4); color: #FDBA74; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 5px 13px; border-radius: 100px; margin-bottom: 18px; }
+.header h1 { font-family: 'Nunito', sans-serif; font-size: clamp(30px, 5vw, 48px); font-weight: 900; color: var(--branco); line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.3px; }
+.header h1 em { color: var(--laranja); font-style: normal; }
+.header-sub { font-size: 15px; color: rgba(255,255,255,.65); max-width: 500px; line-height: 1.65; margin-bottom: 32px; }
+
+.nav-tabs { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 4px; }
+.nav-tab { background: rgba(255,255,255,.07); border: none; border-bottom: 3px solid transparent; color: rgba(255,255,255,.6); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; padding: 12px 18px 10px; cursor: pointer; transition: all .2s; border-radius: 8px 8px 0 0; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.nav-tab:hover { background: rgba(255,255,255,.12); color: var(--branco); }
+.nav-tab.active { background: var(--cinza-bg); border-bottom-color: var(--cinza-bg); color: var(--azul); }
+.tab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--laranja); opacity: 0; transition: opacity .2s; }
+.nav-tab.active .tab-dot { opacity: 1; }
+
+.main { max-width: 900px; margin: 0 auto; padding: 28px 20px 80px; }
+.tab-panel { display: none; animation: rise .3s ease both; }
+.tab-panel.active { display: block; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+.home-intro { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-left: 4px solid var(--laranja); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; display: flex; gap: 14px; align-items: flex-start; }
+.home-intro-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+.home-intro p { font-size: 14px; color: #374151; line-height: 1.65; }
+.home-intro p strong { color: var(--azul); }
+
+.topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.topic-card { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-radius: 14px; padding: 22px 18px 18px; cursor: pointer; transition: all .22s ease; position: relative; overflow: hidden; }
+.topic-card::after { content: ''; position: absolute; left: 0; bottom: 0; right: 0; height: 3px; background: var(--laranja); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+.topic-card:hover { border-color: var(--laranja); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(13,43,80,.1); }
+.topic-card:hover::after { transform: scaleX(1); }
+.topic-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
+.topic-title { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: var(--azul); line-height: 1.3; margin-bottom: 5px; }
+.topic-sub { font-size: 12px; color: var(--cinza); line-height: 1.4; }
+.topic-arrow { position: absolute; top: 16px; right: 16px; color: var(--cinza-borda); font-size: 18px; transition: color .2s; }
+.topic-card:hover .topic-arrow { color: var(--laranja); }
+
+.alert-box { background: var(--amarelo-pale); border: 1.5px solid rgba(217,119,6,.25); border-left: 4px solid var(--amarelo); border-radius: 12px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
+.alert-box-icon { font-size: 22px; flex-shrink: 0; }
+.alert-box p { font-size: 13.5px; color: #374151; line-height: 1.6; }
+.alert-box strong { color: var(--amarelo); }
+
+.section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; padding-bottom: 20px; border-bottom: 2px solid var(--cinza-borda); }
+.section-icon { width: 56px; height: 56px; background: var(--laranja-pale); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+.section-h { font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: -0.4px; color: var(--azul); line-height: 1.15; }
+.section-sub { font-size: 14px; color: var(--cinza); margin-top: 4px; font-weight: 500; }
+.back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--cinza); cursor: pointer; margin-bottom: 18px; transition: color .2s; }
+.back:hover { color: var(--azul); }
+
+.c-card { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-radius: 14px; padding: 22px 24px; margin-bottom: 14px; }
+.c-card-title { font-family: 'Nunito', sans-serif; font-size: 15.5px; font-weight: 800; color: var(--azul); margin-bottom: 10px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.c-card p { font-size: 14.5px; color: #374151; line-height: 1.75; }
+.c-card p + p { margin-top: 10px; }
+.c-list { list-style: none; margin-top: 12px; }
+.c-list li { font-size: 14px; color: #374151; padding: 7px 0 7px 24px; position: relative; border-bottom: 1px solid var(--cinza-borda); line-height: 1.55; }
+.c-list li:last-child { border-bottom: none; }
+.c-list li::before { content: '→'; position: absolute; left: 0; color: var(--laranja); font-weight: 700; }
+
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 100px; }
+.badge-obrig { background: var(--vermelho-pale); color: var(--vermelho); border: 1px solid rgba(220,38,38,.25); }
+.badge-ok    { background: var(--verde-pale); color: var(--verde); border: 1px solid rgba(5,150,105,.25); }
+.badge-warn  { background: var(--amarelo-pale); color: var(--amarelo); border: 1px solid rgba(217,119,6,.3); }
+.badge-info  { background: var(--azul-pale); color: var(--azul-light); border: 1px solid rgba(44,108,176,.25); }
+
+.dark-card { background: linear-gradient(135deg, var(--azul) 0%, var(--azul-med) 100%); border-radius: 14px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+.dark-card-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.dark-card strong { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: var(--branco); display: block; margin-bottom: 5px; }
+.dark-card p { font-size: 13px; color: rgba(255,255,255,.7); line-height: 1.6; }
+.dark-card a { color: #FDB97A; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { background: var(--azul-pale); border: 1px solid rgba(44,108,176,.2); color: var(--azul-light); font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 100px; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media(max-width:560px){ .split { grid-template-columns: 1fr; } }
+.split-card { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-radius: 14px; padding: 20px; }
+.split-card.green { border-top: 3px solid var(--verde); }
+.split-card.orange { border-top: 3px solid var(--laranja); }
+.split-card-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+.split-card.green .split-card-label { color: var(--verde); }
+.split-card.orange .split-card-label { color: var(--laranja-d); }
+.split-card p, .split-card li { font-size: 13px; color: #374151; line-height: 1.6; }
+.split-card .c-list { margin-top: 0; }
+
+.journey { position: relative; padding-left: 42px; }
+.journey::before { content: ''; position: absolute; left: 16px; top: 28px; bottom: 28px; width: 2px; background: linear-gradient(to bottom, var(--laranja), var(--azul-light)); border-radius: 2px; }
+.j-step { position: relative; margin-bottom: 10px; background: var(--branco); border: 1.5px solid var(--cinza-borda); border-radius: 12px; padding: 16px 18px; cursor: pointer; transition: all .2s ease; }
+.j-step:hover { border-color: var(--azul-light); box-shadow: 0 4px 16px rgba(13,43,80,.08); }
+.j-step::before { content: ''; position: absolute; left: -31px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; background: var(--branco); border: 3px solid var(--laranja); border-radius: 50%; box-shadow: 0 0 0 3px rgba(249,115,22,.15); }
+.j-step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.j-step-info { display: flex; align-items: center; gap: 10px; }
+.j-num { width: 28px; height: 28px; background: var(--laranja); color: var(--branco); border-radius: 7px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.j-title { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: var(--azul); }
+.j-resp { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: 6px; flex-shrink: 0; }
+.resp-a { background: var(--azul-pale); color: var(--azul-light); }
+.resp-i { background: var(--laranja-pale); color: var(--laranja-d); }
+.resp-u { background: var(--verde-pale); color: var(--verde); }
+.j-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--cinza-borda); font-size: 13.5px; color: #4B5563; line-height: 1.65; }
+.j-body.open { display: block; }
+.j-body .note { background: var(--amarelo-pale); border: 1px solid rgba(217,119,6,.25); border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 13px; color: #78350F; }
+
+.rev-timeline { margin-top: 8px; }
+.rev-row { display: grid; grid-template-columns: 140px 1fr; gap: 0; margin-bottom: 6px; }
+.rev-time { background: var(--azul); color: var(--branco); font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; padding: 14px 12px; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 10px 0 0 10px; line-height: 1.3; }
+.rev-time.orange { background: var(--laranja); }
+.rev-content { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-left: none; padding: 14px 16px; font-size: 13.5px; color: #374151; line-height: 1.55; border-radius: 0 10px 10px 0; display: flex; align-items: center; }
+
+.progress-bar-wrap { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-radius: 14px; padding: 18px 22px; margin-bottom: 22px; position: sticky; top: 10px; z-index: 20; box-shadow: 0 4px 20px rgba(13,43,80,.08); }
+.prog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.prog-label { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: var(--azul); }
+.prog-count { font-size: 13px; font-weight: 600; color: var(--cinza); }
+.prog-bg { height: 8px; background: var(--cinza-borda); border-radius: 100px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--laranja), var(--azul-light)); transition: width .5s cubic-bezier(.4,0,.2,1); width: 0%; }
+.prog-fill.done { background: linear-gradient(90deg, var(--verde), #10B981); }
+.apto { display: none; margin-top: 12px; background: linear-gradient(135deg, var(--verde), #10B981); border-radius: 10px; padding: 12px 16px; align-items: center; gap: 12px; }
+.apto.show { display: flex; }
+.apto strong { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; color: var(--branco); display: block; }
+.apto span { font-size: 12px; color: rgba(255,255,255,.8); }
+
+.cl-group { margin-bottom: 22px; }
+.cl-group-title { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; color: var(--cinza); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.cl-item { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-radius: 10px; padding: 13px 16px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 13px; cursor: pointer; user-select: none; transition: all .18s; }
+.cl-item:hover { border-color: var(--azul-light); box-shadow: 0 2px 10px rgba(13,43,80,.06); }
+.cl-item.checked { background: var(--verde-pale); border-color: rgba(5,150,105,.3); }
+.cl-box { width: 22px; height: 22px; border: 2px solid var(--cinza-borda); border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all .18s; margin-top: 1px; }
+.cl-item.checked .cl-box { background: var(--verde); border-color: var(--verde); }
+.cl-check { display: none; color: #fff; font-size: 12px; font-weight: 900; }
+.cl-item.checked .cl-check { display: block; }
+.cl-text strong { font-size: 14px; font-weight: 600; color: var(--azul); display: block; line-height: 1.3; }
+.cl-item.checked .cl-text strong { color: var(--verde); text-decoration: line-through; opacity: .65; }
+.cl-text span { font-size: 12px; color: var(--cinza); margin-top: 3px; display: block; line-height: 1.4; }
+.reset-btn { background: none; border: 1.5px solid var(--cinza-borda); color: var(--cinza); font-family: 'Inter', sans-serif; font-size: 13px; padding: 8px 18px; border-radius: 8px; cursor: pointer; display: block; margin: 8px auto 0; transition: all .18s; }
+.reset-btn:hover { border-color: var(--azul-light); color: var(--azul); }
+
+.faq-item { background: var(--branco); border: 1.5px solid var(--cinza-borda); border-radius: 12px; margin-bottom: 10px; overflow: hidden; transition: border-color .2s; }
+.faq-item.open { border-color: var(--azul-light); }
+.faq-q { padding: 16px 20px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: var(--azul); }
+.faq-q:hover { color: var(--azul-light); }
+.faq-arr { font-size: 20px; color: var(--laranja); transition: transform .25s ease; flex-shrink: 0; }
+.faq-item.open .faq-arr { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.faq-a-inner { padding: 14px 20px 16px; font-size: 14px; color: #4B5563; line-height: 1.7; border-top: 1px solid var(--cinza-borda); }
+.faq-a-inner a { color: var(--azul-light); }
+
+.footer { background: var(--azul); text-align: center; padding: 22px; font-size: 13px; color: rgba(255,255,255,.55); }
+.footer strong { color: var(--laranja); }
+
+@media(max-width:480px){
+  .topics-grid { grid-template-columns: 1fr 1fr; }
+  .nav-tab { font-size: 11px; padding: 10px 11px; }
+  .progress-bar-wrap { position: static; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-bg-pattern"></div>
+  <div class="header-inner">
+    <div class="header-badge">🎓 Usina Edu · Pós-Graduação</div>
+    <h1>Guia do <em>Aluno Estrangeiro</em></h1>
+    <p class="header-sub">Tudo que sua escola precisa saber para matricular, certificar e orientar alunos estrangeiros com segurança.</p>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="show('home')"><span class="tab-dot"></span>🏠 Início</button>
+      <button class="nav-tab" onclick="show('cpf')"><span class="tab-dot"></span>🪪 CPF</button>
+      <button class="nav-tab" onclick="show('docs')"><span class="tab-dot"></span>📄 Documentação</button>
+      <button class="nav-tab" onclick="show('revalid')"><span class="tab-dot"></span>🔄 Revalidação</button>
+      <button class="nav-tab" onclick="show('jornada')"><span class="tab-dot"></span>✈️ Jornada</button>
+      <button class="nav-tab" onclick="show('checklist')"><span class="tab-dot"></span>✅ Checklist</button>
+      <button class="nav-tab" onclick="show('faq')"><span class="tab-dot"></span>❓ Dúvidas</button>
+    </nav>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- HOME -->
+  <div class="tab-panel active" id="p-home">
+    <div class="home-intro">
+      <div class="home-intro-icon">🌎</div>
+      <div><p><strong>Possui alunos estrangeiros matriculados na pós-graduação?</strong> Alguns pontos são essenciais para que o aluno possa ser regularmente matriculado e receber seus documentos acadêmicos no Brasil. Clique em uma área abaixo para começar.</p></div>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card" onclick="show('cpf')"><span class="topic-emoji">🪪</span><div class="topic-title">CPF do Aluno</div><div class="topic-sub">Como e onde solicitar</div><span class="topic-arrow">›</span></div>
+      <div class="topic-card" onclick="show('docs')"><span class="topic-emoji">📄</span><div class="topic-title">Documentação</div><div class="topic-sub">Tradução juramentada e idiomas</div><span class="topic-arrow">›</span></div>
+      <div class="topic-card" onclick="show('revalid')"><span class="topic-emoji">🔄</span><div class="topic-title">Revalidação de Diploma</div><div class="topic-sub">Quando é obrigatória e como funciona</div><span class="topic-arrow">›</span></div>
+      <div class="topic-card" onclick="show('jornada')"><span class="topic-emoji">✈️</span><div class="topic-title">Jornada até o Certificado</div><div class="topic-sub">Etapas e responsabilidades</div><span class="topic-arrow">›</span></div>
+      <div class="topic-card" onclick="show('checklist')"><span class="topic-emoji">✅</span><div class="topic-title">Checklist de Aptidão</div><div class="topic-sub">Aluno pronto para matrícula?</div><span class="topic-arrow">›</span></div>
+      <div class="topic-card" onclick="show('faq')"><span class="topic-emoji">❓</span><div class="topic-title">Dúvidas Frequentes</div><div class="topic-sub">Respostas para as principais questões</div><span class="topic-arrow">›</span></div>
+    </div>
+    <div class="alert-box">
+      <div class="alert-box-icon">📌</div>
+      <div><p><strong>Atenção:</strong> a ausência de CPF ou de documentação adequada não impede a matrícula, porém o aluno permanece com documentação irregular até que a situação seja regularizada.</p></div>
+    </div>
+  </div>
+
+  <!-- CPF -->
+  <div class="tab-panel" id="p-cpf">
+    <span class="back" onclick="show('home')">← Voltar</span>
+    <div class="section-head">
+      <div class="section-icon">🪪</div>
+      <div><div class="section-h">CPF do Aluno Estrangeiro</div><div class="section-sub">Documento necessário para regularização e certificação</div></div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title"><span class="badge badge-warn">📋 Necessário</span> Por que o CPF é necessário?</div>
+      <p>Para que o aluno estrangeiro possa regularizar sua documentação e ter acesso aos documentos acadêmicos, como a declaração de matrícula, é necessário que ele regularize toda a documentação obrigatória. O CPF é um dos documentos exigidos no check final da matrícula.</p>
+      <p>Com o CPF emitido, é possível finalizar a matrícula na parte documental, incluir o aluno no sistema acadêmico e, ao final do curso, emitir o <strong>certificado de pós-graduação</strong>.</p>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title">📋 Como solicitar o CPF</div>
+      <p>O aluno estrangeiro pode solicitar o CPF de <strong>duas formas</strong>:</p>
+      <ul class="c-list">
+        <li><strong>Presencialmente</strong> — na Embaixada ou Consulado do Brasil no país onde reside</li>
+        <li><strong>Via canais oficiais do governo</strong> — site gov.br ou e-mail da Receita Federal para orientações</li>
+      </ul>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title">📞 Canais Oficiais</div>
+      <p style="margin-bottom:12px;">O aluno pode buscar orientação pelos canais abaixo:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:var(--azul-pale);border-radius:10px;padding:14px 16px;">
+          <div style="font-size:12px;font-weight:700;color:var(--azul-light);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;">🌐 Site Oficial</div>
+          <div style="font-size:13.5px;color:var(--azul);font-weight:600;">gov.br/pt-br/servicos/inscrever-no-cpf-no-exterior</div>
+        </div>
+        <div style="background:var(--azul-pale);border-radius:10px;padding:14px 16px;">
+          <div style="font-size:12px;font-weight:700;color:var(--azul-light);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;">📩 E-mail Receita Federal (orientações)</div>
+          <div style="font-size:13.5px;color:var(--azul);font-weight:600;">cpf.residente.exterior@rfb.gov.br</div>
+        </div>
+      </div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--cinza);">⚠️ O e-mail é destinado a orientações e esclarecimento de dúvidas — não é possível emitir o CPF diretamente por ele.</p>
+    </div>
+    <div class="dark-card">
+      <div class="dark-card-icon">💡</div>
+      <div>
+        <strong>Dica Usina Edu</strong>
+        <p>Oriente seus alunos estrangeiros a iniciarem o processo de emissão do CPF o quanto antes. Esse processo pode levar alguns dias e, enquanto não for concluído, o aluno poderá permanecer com a documentação irregular até a finalização completa do envio dos documentos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTAÇÃO -->
+  <div class="tab-panel" id="p-docs">
+    <span class="back" onclick="show('home')">← Voltar</span>
+    <div class="section-head">
+      <div class="section-icon">📄</div>
+      <div><div class="section-h">Documentação do Aluno</div><div class="section-sub">Quando exigir tradução e o que aceitar</div></div>
+    </div>
+    <div class="split">
+      <div class="split-card orange">
+        <div class="split-card-label">⚠️ Precisa de tradução juramentada</div>
+        <ul class="c-list">
+          <li>Documento de identificação em idioma diferente do português</li>
+          <li>Certidão de nascimento ou casamento em idioma estrangeiro</li>
+          <li>Comprovante de residência em idioma estrangeiro</li>
+          <li>Histórico escolar em idioma estrangeiro</li>
+          <li>Diploma de graduação em idioma estrangeiro</li>
+        </ul>
+      </div>
+      <div class="split-card green">
+        <div class="split-card-label">✅ Dispensado de tradução</div>
+        <ul class="c-list">
+          <li>Documentos já em português, mesmo sendo emitidos em outro país</li>
+          <li>Portugal, Angola, Moçambique, Cabo Verde e outros países lusófonos</li>
+        </ul>
+        <p style="margin-top:10px;font-size:12.5px;color:var(--cinza);">Se o aluno for estrangeiro, mas seus documentos estiverem em português, não é necessária tradução juramentada.</p>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title">📜 O que é Tradução Juramentada?</div>
+      <p>A tradução juramentada deve ser feita por um <strong>tradutor juramentado (público) habilitado</strong>, reconhecido pela Junta Comercial do estado. O aluno é responsável por providenciá-la antes de enviar a documentação.</p>
+      <p style="margin-top:10px;">A tradução garante a segurança das informações, a correta coleta dos dados acadêmicos e a emissão adequada do certificado conforme a legislação educacional brasileira.</p>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title">🌍 Países com documentação em português</div>
+      <p>Documentos provenientes desses países dispensam tradução juramentada:</p>
+      <div class="chips">
+        <span class="chip">🇵🇹 Portugal</span>
+        <span class="chip">🇦🇴 Angola</span>
+        <span class="chip">🇲🇿 Moçambique</span>
+        <span class="chip">🇨🇻 Cabo Verde</span>
+        <span class="chip">🇸🇹 São Tomé e Príncipe</span>
+        <span class="chip">🇬🇼 Guiné-Bissau</span>
+        <span class="chip">🇹🇱 Timor-Leste</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVALIDAÇÃO -->
+  <div class="tab-panel" id="p-revalid">
+    <span class="back" onclick="show('home')">← Voltar</span>
+    <div class="section-head">
+      <div class="section-icon">🔄</div>
+      <div><div class="section-h">Revalidação de Diploma</div><div class="section-sub">Entenda quando é exigida e como funciona</div></div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title"><span class="badge badge-info">📘 Conceito</span> O que é revalidação de diploma?</div>
+      <p>A revalidação é o processo pelo qual uma <strong>instituição de ensino superior brasileira</strong> reconhece a validade de um diploma emitido por uma instituição estrangeira, permitindo que seu portador exerça uma profissão no Brasil.</p>
+    </div>
+    <div class="split">
+      <div class="split-card green">
+        <div class="split-card-label">✅ Não precisa revalidar</div>
+        <p>Aluno que realizou a pós-graduação e <strong>não pretende atuar profissionalmente no Brasil</strong>. O certificado de pós-graduação é emitido pela faculdade parceira, possui validade nacional e segue as normas do MEC.</p>
+      </div>
+      <div class="split-card orange">
+        <div class="split-card-label">⚠️ Precisa revalidar</div>
+        <p>Aluno com diploma estrangeiro que deseja <strong>atuar profissionalmente no Brasil</strong> ou exercer docência. A revalidação é obrigatória mesmo que o diploma esteja em português.</p>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title">👤 Quem pode solicitar a revalidação?</div>
+      <p>Qualquer pessoa com diploma de ensino superior emitido por instituição estrangeira, desde que:</p>
+      <ul class="c-list">
+        <li>O curso seja reconhecido pelo órgão competente do país de origem</li>
+        <li>A instituição brasileira responsável seja uma <strong>universidade pública federal ou estadual</strong>, regularmente credenciada</li>
+        <li>A universidade possua curso reconhecido do mesmo nível e área ou equivalente</li>
+      </ul>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title">📋 Documentos necessários para revalidação</div>
+      <p>Os documentos variam conforme a instituição e o tipo de tramitação. Geralmente são exigidos:</p>
+      <ul class="c-list">
+        <li>Diploma, histórico escolar e programa das disciplinas com carga horária e ementa — legalizado pelo Consulado Brasileiro no país de origem</li>
+        <li>Tradução juramentada dos documentos acima</li>
+        <li>Documento de identidade válido</li>
+        <li>Comprovante de residência</li>
+        <li>Taxa de revalidação (varia conforme a instituição)</li>
+      </ul>
+    </div>
+    <div class="c-card">
+      <div class="c-card-title">⏱ Prazo do processo de revalidação</div>
+      <div class="rev-timeline">
+        <div class="rev-row">
+          <div class="rev-time">Tramitação Regular</div>
+          <div class="rev-content">Até <strong>180 dias</strong> a contar da data de entrega da documentação necessária</div>
+        </div>
+        <div class="rev-row">
+          <div class="rev-time orange">Tramitação Simplificada</div>
+          <div class="rev-content">Até <strong>60 dias</strong> a contar da data de entrega da documentação necessária</div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:13px;color:var(--cinza);">⚠️ É importante verificar com antecedência os documentos necessários e os prazos para evitar atrasos.</p>
+    </div>
+    <div class="dark-card">
+      <div class="dark-card-icon">🖥️</div>
+      <div>
+        <strong>Como iniciar o processo de revalidação</strong>
+        <p>O processo pode ser iniciado digitalmente em universidades aderentes. Um dos exemplos é a <strong>Plataforma Carolina Bori</strong>, vinculada ao Ministério da Educação: <a href="https://carolinabori.mec.gov.br" target="_blank">carolinabori.mec.gov.br</a>. É importante orientar o aluno a seguir as informações oficiais da universidade escolhida para revalidação.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JORNADA -->
+  <div class="tab-panel" id="p-jornada">
+    <span class="back" onclick="show('home')">← Voltar</span>
+    <div class="section-head">
+      <div class="section-icon">✈️</div>
+      <div><div class="section-h">Jornada até o Certificado</div><div class="section-sub">Clique em cada etapa para ver detalhes e responsabilidades</div></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;"><span style="width:10px;height:10px;background:var(--azul-pale);border:1.5px solid var(--azul-light);border-radius:3px;display:inline-block;"></span><span style="color:var(--azul-light);">Aluno</span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;"><span style="width:10px;height:10px;background:var(--laranja-pale);border:1.5px solid var(--laranja);border-radius:3px;display:inline-block;"></span><span style="color:var(--laranja-d);">Escola</span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;"><span style="width:10px;height:10px;background:var(--verde-pale);border:1.5px solid var(--verde);border-radius:3px;display:inline-block;"></span><span style="color:var(--verde);">Usina Edu</span></div>
+    </div>
+    <div class="journey">
+      <div class="j-step" onclick="jToggle(this)">
+        <div class="j-step-head"><div class="j-step-info"><div class="j-num">1</div><div class="j-title">🌍 Interesse na pós-graduação</div></div><span class="j-resp resp-i">Escola</span></div>
+        <div class="j-body">A escola deve, desde este momento, <strong>alertar sobre os requisitos específicos</strong>: CPF, documentação adequada e — se aplicável — necessidade futura de revalidação para atuação profissional no Brasil.</div>
+      </div>
+      <div class="j-step" onclick="jToggle(this)">
+        <div class="j-step-head"><div class="j-step-info"><div class="j-num">2</div><div class="j-title">🪪 Emitir CPF brasileiro</div></div><span class="j-resp resp-a">Aluno</span></div>
+        <div class="j-body">O aluno solicita o CPF na Embaixada/Consulado ou via canais oficiais do governo. Site: <strong>gov.br</strong> | E-mail: <strong>cpf.residente.exterior@rfb.gov.br</strong><div class="note">⚠️ Este processo pode levar alguns dias. O aluno deve iniciar com antecedência — enquanto não for concluído, a documentação poderá permanecer irregular.</div></div>
+      </div>
+      <div class="j-step" onclick="jToggle(this)">
+        <div class="j-step-head"><div class="j-step-info"><div class="j-num">3</div><div class="j-title">📄 Preparar documentação acadêmica</div></div><span class="j-resp resp-a">Aluno</span></div>
+        <div class="j-body">O aluno reúne diploma e demais documentos. Se em idioma diferente do português, é necessária <strong>Tradução Juramentada</strong>. Documentos em português (incluindo países lusófonos) seguem sem tradução.</div>
+      </div>
+      <div class="j-step" onclick="jToggle(this)">
+        <div class="j-step-head"><div class="j-step-info"><div class="j-num">4</div><div class="j-title">📬 Envio dos documentos</div></div><span class="j-resp resp-a">Aluno</span></div>
+        <div class="j-body">O aluno envia a documentação por meio do <strong>formulário disponibilizado</strong>. A escola pode acompanhar o status do envio e verificar se a documentação está completa.</div>
+      </div>
+      <div class="j-step" onclick="jToggle(this)">
+        <div class="j-step-head"><div class="j-step-info"><div class="j-num">5</div><div class="j-title">🔍 Análise e conferência</div></div><span class="j-resp resp-u">Usina Edu</span></div>
+        <div class="j-body">A equipe da Usina Edu analisa a documentação. Em caso de pendência, a escola é notificada por meio da <strong>planilha de acompanhamento</strong>, onde constarão as pendências específicas.</div>
+      </div>
+      <div class="j-step" onclick="jToggle(this)">
+        <div class="j-step-head"><div class="j-step-info"><div class="j-num">6</div><div class="j-title">✅ Matrícula realizada</div></div><span class="j-resp resp-u">Usina Edu</span></div>
+        <div class="j-body">Com a documentação em ordem, o aluno é incluído no sistema acadêmico. A <strong>declaração de matrícula</strong> pode ser emitida normalmente pela faculdade parceira.</div>
+      </div>
+      <div class="j-step" onclick="jToggle(this)">
+        <div class="j-step-head"><div class="j-step-info"><div class="j-num">7</div><div class="j-title">📜 Emissão do certificado</div></div><span class="j-resp resp-i">Faculdade Parceira</span></div>
+        <div class="j-body">O <strong>certificado de pós-graduação</strong> é emitido pela faculdade parceira, com validade nacional no Brasil e seguindo as normas educacionais do MEC. Caso o aluno deseje atuar profissionalmente no Brasil, será necessária a revalidação do diploma estrangeiro separadamente.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="tab-panel" id="p-checklist">
+    <span class="back" onclick="show('home')">← Voltar</span>
+    <div class="section-head">
+      <div class="section-icon">✅</div>
+      <div><div class="section-h">Checklist de Aptidão</div><div class="section-sub">Marque os itens confirmados para verificar a aptidão do aluno</div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="prog-head">
+        <span class="prog-label">Progresso de aptidão</span>
+        <span class="prog-count" id="progCount">0 / 7 itens</span>
+      </div>
+      <div class="prog-bg"><div class="prog-fill" id="progFill"></div></div>
+      <div class="apto" id="aptoBanner">
+        <span style="font-size:28px;">🎉</span>
+        <div><strong>Aluno apto para matrícula!</strong><span>Toda a documentação está em ordem. Pode prosseguir.</span></div>
+      </div>
+    </div>
+    <div class="cl-group">
+      <div class="cl-group-title">🪪 Identificação</div>
+      <div class="cl-item" onclick="clToggle(this)"><div class="cl-box"><span class="cl-check">✓</span></div><div class="cl-text"><strong>Possui CPF brasileiro</strong><span>Exigido no check final da documentação para regularização da matrícula</span></div></div>
+      <div class="cl-item" onclick="clToggle(this)"><div class="cl-box"><span class="cl-check">✓</span></div><div class="cl-text"><strong>Documento de identidade apresentado</strong><span>Passaporte ou documento oficial com foto</span></div></div>
+    </div>
+    <div class="cl-group">
+      <div class="cl-group-title">📄 Documentação Acadêmica</div>
+      <div class="cl-item" onclick="clToggle(this)"><div class="cl-box"><span class="cl-check">✓</span></div><div class="cl-text"><strong>Diploma de graduação apresentado</strong><span>Original ou cópia autenticada</span></div></div>
+      <div class="cl-item" onclick="clToggle(this)"><div class="cl-box"><span class="cl-check">✓</span></div><div class="cl-text"><strong>Documentos estão em português</strong><span>Originalmente em português ou por tradução juramentada</span></div></div>
+      <div class="cl-item" onclick="clToggle(this)"><div class="cl-box"><span class="cl-check">✓</span></div><div class="cl-text"><strong>Tradução juramentada realizada (se aplicável)</strong><span>Exigida quando qualquer documento original não está em português</span></div></div>
+    </div>
+    <div class="cl-group">
+      <div class="cl-group-title">🔄 Revalidação (se aplicável)</div>
+      <div class="cl-item" onclick="clToggle(this)"><div class="cl-box"><span class="cl-check">✓</span></div><div class="cl-text"><strong>Situação de revalidação verificada</strong><span>Se o aluno pretende atuar profissionalmente no Brasil, a revalidação do diploma estrangeiro é obrigatória — orientação fornecida</span></div></div>
+    </div>
+    <div class="cl-group">
+      <div class="cl-group-title">📬 Envio</div>
+      <div class="cl-item" onclick="clToggle(this)"><div class="cl-box"><span class="cl-check">✓</span></div><div class="cl-text"><strong>Documentação enviada via formulário</strong><span>O aluno envia a documentação por meio do formulário disponibilizado para análise e conferência</span></div></div>
+    </div>
+    <button class="reset-btn" onclick="resetCL()">↺ Reiniciar checklist</button>
+  </div>
+
+  <!-- FAQ -->
+  <div class="tab-panel" id="p-faq">
+    <span class="back" onclick="show('home')">← Voltar</span>
+    <div class="section-head">
+      <div class="section-icon">❓</div>
+      <div><div class="section-h">Dúvidas Frequentes</div><div class="section-sub">Clique na pergunta para ver a resposta</div></div>
+    </div>
+    <div class="faq-item" onclick="faqToggle(this)">
+      <div class="faq-q">A ausência do CPF impede a matrícula? <span class="faq-arr">⌄</span></div>
+      <div class="faq-a"><div class="faq-a-inner">A ausência do CPF não impede a matrícula, porém o aluno permanece com documentação irregular até que a situação seja regularizada. O CPF é exigido no check final da documentação, e sem ele não é possível incluir o aluno no sistema acadêmico nem emitir o certificado de pós-graduação ao final do curso.</div></div>
+    </div>
+    <div class="faq-item" onclick="faqToggle(this)">
+      <div class="faq-q">Aluno de Portugal precisa de tradução juramentada? <span class="faq-arr">⌄</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Não. Documentos emitidos em português — seja de Portugal, Angola, Moçambique ou qualquer país lusófono — não necessitam de tradução juramentada. Eles seguem normalmente para análise.</div></div>
+    </div>
+    <div class="faq-item" onclick="faqToggle(this)">
+      <div class="faq-q">Qual a diferença entre fazer pós-graduação e atuar profissionalmente no Brasil? <span class="faq-arr">⌄</span></div>
+      <div class="faq-a"><div class="faq-a-inner">São situações distintas. Para <strong>realizar uma pós-graduação</strong>, basta CPF e documentação adequada — não é necessária a revalidação do diploma estrangeiro. Para <strong>atuar profissionalmente no Brasil</strong> com diploma estrangeiro, a revalidação é obrigatória pela legislação brasileira, mesmo que o diploma esteja em português.</div></div>
+    </div>
+    <div class="faq-item" onclick="faqToggle(this)">
+      <div class="faq-q">O certificado de pós-graduação tem validade legal no Brasil? <span class="faq-arr">⌄</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Sim. O certificado de pós-graduação é emitido pela faculdade parceira, possui validade nacional no Brasil e segue as normas educacionais do MEC. No entanto, caso o aluno estrangeiro deseje atuar profissionalmente no Brasil, ele precisará, separadamente, revalidar seu diploma de graduação estrangeiro.</div></div>
+    </div>
+    <div class="faq-item" onclick="faqToggle(this)">
+      <div class="faq-q">Como funciona a Plataforma Carolina Bori para revalidação? <span class="faq-arr">⌄</span></div>
+      <div class="faq-a"><div class="faq-a-inner">A Plataforma Carolina Bori, do Ministério da Educação, é um dos canais para dar entrada digital no pedido de revalidação em universidades aderentes. Acesse <a href="https://carolinabori.mec.gov.br" target="_blank">carolinabori.mec.gov.br</a>. É importante orientar o aluno a seguir as informações oficiais da universidade escolhida.</div></div>
+    </div>
+    <div class="faq-item" onclick="faqToggle(this)">
+      <div class="faq-q">Quanto tempo demora a revalidação de diploma? <span class="faq-arr">⌄</span></div>
+      <div class="faq-a"><div class="faq-a-inner">O prazo varia conforme o tipo de tramitação: <strong>até 180 dias</strong> pela tramitação regular e <strong>até 60 dias</strong> pela tramitação simplificada, a contar da data de entrega da documentação completa.</div></div>
+    </div>
+    <div class="faq-item" onclick="faqToggle(this)">
+      <div class="faq-q">O que acontece se a documentação estiver incompleta? <span class="faq-arr">⌄</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Se a documentação estiver incompleta, a matrícula ficará pausada até a regularização da documentação. A escola será notificada por meio da planilha de acompanhamento, onde constarão as pendências específicas para acompanhamento do cliente.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>Usina Edu</strong> · Guia do Aluno Estrangeiro — Pós-Graduação
+</div>
+
+<script>
+var TOTAL_CL = 7;
+
+function show(id) {
+  var panels = document.querySelectorAll('.tab-panel');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  var tabs = document.querySelectorAll('.nav-tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  var panel = document.getElementById('p-' + id);
+  if (panel) panel.classList.add('active');
+  var ids = ['home','cpf','docs','revalid','jornada','checklist','faq'];
+  var idx = ids.indexOf(id);
+  if (idx >= 0 && tabs[idx]) tabs[idx].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jToggle(el) {
+  var body = el.querySelector('.j-body');
+  if (body) body.classList.toggle('open');
+}
+
+function faqToggle(el) {
+  var a = el.querySelector('.faq-a');
+  var open = el.classList.contains('open');
+  var items = document.querySelectorAll('.faq-item');
+  for (var i = 0; i < items.length; i++) {
+    items[i].classList.remove('open');
+    var fa = items[i].querySelector('.faq-a');
+    if (fa) fa.style.maxHeight = '0';
+  }
+  if (!open && a) {
+    el.classList.add('open');
+    a.style.maxHeight = (a.scrollHeight + 40) + 'px';
+  }
+}
+
+function clToggle(el) {
+  el.classList.toggle('checked');
+  updateProgress();
+}
+
+function updateProgress() {
+  var items = document.querySelectorAll('.cl-item.checked');
+  var n = items.length;
+  var pct = Math.round(n / TOTAL_CL * 100);
+  var fill = document.getElementById('progFill');
+  var count = document.getElementById('progCount');
+  var banner = document.getElementById('aptoBanner');
+  if (count) count.textContent = n + ' / ' + TOTAL_CL + ' itens';
+  if (fill) fill.style.width = pct + '%';
+  if (n === TOTAL_CL) {
+    if (fill) fill.classList.add('done');
+    if (banner) banner.classList.add('show');
+  } else {
+    if (fill) fill.classList.remove('done');
+    if (banner) banner.classList.remove('show');
+  }
+}
+
+function resetCL() {
+  var items = document.querySelectorAll('.cl-item');
+  for (var i = 0; i < items.length; i++) items[i].classList.remove('checked');
+  updateProgress();
+}
+</script>
+</body>
+</html>
